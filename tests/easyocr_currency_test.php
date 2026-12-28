@@ -211,6 +211,9 @@ eo_assert('a name under four letters is not looked for', easyocrDetectSupplierIn
 eo_assert('a name inside another word does not match', easyocrDetectSupplierInText('Acmeworld Corp', $sups, '')['fk_socs'], array());
 eo_assert('a number with no letter is not a tax id to look for', easyocrDetectSupplierInText('Pedido 12345678', $sups, '')['fk_socs'], array());
 eo_assert('two names: both returned, none chosen', easyocrDetectSupplierInText('GitHub Inc and Acme Ltd', $sups, '')['fk_socs'], array(1, 5));
+eo_assert('a name inside a web address does not match', easyocrDetectSupplierInText('Web: https://someone-dev.github.io CIF 00000000T', $sups, '')['fk_socs'], array());
+eo_assert('a name inside www or an email does not match', easyocrDetectSupplierInText('www.github.example soporte@github.example', $sups, '')['fk_socs'], array());
+eo_assert('the name next to a link still matches', easyocrDetectSupplierInText('GitHub, Inc. https://example.org', $sups, '')['fk_socs'], array(1));
 eo_assert('nothing in the text', easyocrDetectSupplierInText('', $sups, ''), array('via' => '', 'fk_socs' => array()));
 
 // ═════════════════════════════════════════════════════════════════════════

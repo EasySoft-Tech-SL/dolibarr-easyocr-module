@@ -859,7 +859,10 @@ function easyocrDetectSupplierInText($text, array $suppliers, $ownName = '')
 	$text = (string) $text;
 	$upper = function_exists('mb_strtoupper') ? mb_strtoupper($text, 'UTF-8') : strtoupper($text);
 	$compact = preg_replace('/[^A-Z0-9]/', '', $upper);
-	$spaced = ' ' . easyocrSupplierNameKey($text) . ' ';
+	// Web addresses and emails are not names: "someone.github.io" printed by another
+	// issuer must not pick the GitHub template (and send its instructions to the AI)
+	$noLinks = preg_replace('~(?:https?://|www\.)\S+|\S+@\S+~i', ' ', $text);
+	$spaced = ' ' . easyocrSupplierNameKey($noLinks) . ' ';
 
 	$byTax = array();
 	foreach ($suppliers as $s) {
