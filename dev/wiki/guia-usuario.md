@@ -114,7 +114,7 @@ La extracción puede acabar en factura o en presupuesto de proveedor. Para los p
 
 ### Reutilizar plantillas
 
-Cuando abres un PDF en **Cargar Pdf**, EasyOcr lee su texto y busca el CIF/NIF o el nombre de los proveedores que tienen plantilla. Si encaja con uno solo, aplica su plantilla (las zonas y las instrucciones para la IA), deja seleccionado el proveedor y te lo dice en un aviso: «Plantilla detectada por NIF» o «por nombre». Si encaja con varios, te avisa y no elige. No usa la IA ni gasta créditos, y tu propia empresa, que aparece en todas las facturas que recibes, nunca cuenta. Un PDF escaneado no tiene texto que leer, así que en ese caso la plantilla se elige a mano.
+Cuando abres un PDF en **Cargar Pdf**, EasyOcr lee su texto y busca el CIF/NIF o el nombre de los proveedores que tienen plantilla. Si encaja con uno solo, aplica su plantilla (las zonas y las instrucciones para la IA), deja seleccionado el proveedor y te lo dice en un aviso: «Plantilla detectada por NIF» o «por nombre». Si encaja con varios, te avisa y no elige. No usa la IA ni gasta créditos, y tu propia empresa, que aparece en todas las facturas que recibes, nunca cuenta. Desde la 2.10.3 tampoco cuentan las direcciones web ni los correos: que el emisor tenga su web en `usuario.github.io` no convierte la factura en una de GitHub. Un PDF escaneado no tiene texto que leer, así que en ese caso la plantilla se elige a mano.
 
 Una plantilla con solo instrucciones para la IA, sin zonas (por ejemplo, la de un proveedor sin CIF/NIF), se detecta y se aplica igual.
 

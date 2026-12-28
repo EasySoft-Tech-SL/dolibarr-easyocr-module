@@ -2,7 +2,7 @@
 
 ## Información del módulo
 - **Nombre:** EasyOcr
-- **Versión:** 2.10.2
+- **Versión:** 2.10.3
 - **Número módulo:** 402020
 - **Empresa:** EasySoft Tech S.L. (info@easysoft.es)
 - **Autor:** Alberto Luque Rivas (aluquerivasdev@gmail.com)
@@ -115,6 +115,10 @@ easyocr_recibir_documento($rutaAbsoluta, $user, array $opciones = array())
 - Test: `php tests/easyocr_inbox_test.php` (base real, limpia por el prefijo `qa_easyscan_ocrq_`).
 
 ## Historial de cambios
+
+### v2.10.3 — Una web en la factura elegía plantilla
+
+- `easyocrDetectSupplierInText()` quita URLs y correos antes de buscar nombres: la web `usuario.github.io` de un emisor aplicaba la plantilla de GitHub, sus instrucciones viajaban a la IA y el emisor acababa como destinatario («dirigida a otra empresa»). El NIF se sigue buscando en el texto completo.
 
 ### v2.10.2 — Salida de otros módulos al crear y texto de «Dónde queda la factura»
 

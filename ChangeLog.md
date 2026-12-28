@@ -5,7 +5,7 @@ Todos los cambios notables de EasyOcr se documentarán en este archivo.
 El formato está basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.0.0/),
 y este proyecto sigue [Versionado Semántico](https://semver.org/lang/es/).
 
-## [Sin publicar]
+## [2.10.3] - 2026-12-28
 
 ### Corregido
 - Una dirección web o un correo impreso en la factura ya no hace que se elija una plantilla por nombre (la web `usuario.github.io` de un emisor aplicaba la plantilla de GitHub, y sus instrucciones confundian a la IA sobre quien era el proveedor).
